@@ -1,26 +1,526 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --radius: 0.625rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Time-of-day theme variables */
+:root {
+  /* Morning theme - warm sunrise colors */
+  --time-gradient-from: oklch(0.98 0.02 85);
+  --time-gradient-via: oklch(0.95 0.04 60);
+  --time-gradient-to: oklch(0.97 0.03 45);
+  --time-accent: oklch(0.75 0.15 55);
+  --time-accent-subtle: oklch(0.95 0.03 55);
+  --time-glow: oklch(0.85 0.12 65 / 30%);
+  --time-icon-primary: oklch(0.7 0.18 55);
+  --time-icon-secondary: oklch(0.8 0.14 80);
+  --time-card-border: oklch(0.9 0.04 60 / 50%);
+  --time-header-bg: oklch(0.99 0.01 80 / 80%);
+}
+
+.time-evening {
+  --time-gradient-from: oklch(0.25 0.08 280);
+  --time-gradient-via: oklch(0.2 0.1 260);
+  --time-gradient-to: oklch(0.18 0.12 240);
+  --time-accent: oklch(0.7 0.15 280);
+  --time-accent-subtle: oklch(0.25 0.06 270);
+  --time-glow: oklch(0.5 0.2 280 / 25%);
+  --time-icon-primary: oklch(0.85 0.12 60);
+  --time-icon-secondary: oklch(0.75 0.08 220);
+  --time-card-border: oklch(0.4 0.08 270 / 40%);
+  --time-header-bg: oklch(0.15 0.06 260 / 90%);
+}
+
+/* Evening theme also applies dark mode adjustments */
+.time-evening {
+  --background: oklch(0.13 0.03 260);
+  --foreground: oklch(0.95 0.01 260);
+  --card: oklch(0.18 0.04 265);
+  --card-foreground: oklch(0.95 0.01 260);
+  --popover: oklch(0.18 0.04 265);
+  --popover-foreground: oklch(0.95 0.01 260);
+  --primary: oklch(0.75 0.12 280);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.25 0.05 270);
+  --secondary-foreground: oklch(0.92 0.01 260);
+  --muted: oklch(0.22 0.04 265);
+  --muted-foreground: oklch(0.7 0.03 260);
+  --accent: oklch(0.28 0.06 280);
+  --accent-foreground: oklch(0.95 0.01 260);
+  --border: oklch(0.35 0.05 270 / 60%);
+  --input: oklch(0.3 0.05 270 / 70%);
+  --ring: oklch(0.6 0.1 280);
+}
+
+/* Scene animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    transform: translateY(-8px) translateX(4px);
+  }
+  50% {
+    transform: translateY(-4px) translateX(8px);
+  }
+  75% {
+    transform: translateY(-10px) translateX(2px);
+  }
+}
+
+@keyframes cloud-drift {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(60px) translateY(-5px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes cloud-drift-slow {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(40px) translateY(3px);
+  }
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@keyframes firefly {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(0) translateX(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-20px) translateX(10px);
+  }
+  90% {
+    opacity: 1;
+  }
+}
+
+@keyframes bird {
+  0% {
+    transform: translateX(0) translateY(0);
+  }
+  25% {
+    transform: translateX(15px) translateY(-5px);
+  }
+  50% {
+    transform: translateX(30px) translateY(0);
+  }
+  75% {
+    transform: translateX(45px) translateY(-3px);
+  }
+  100% {
+    transform: translateX(60px) translateY(0);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-firefly {
+  animation: firefly 4s ease-in-out infinite;
+}
+
+.animate-bird {
+  animation: bird 12s linear infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 60s linear infinite;
+}
+
+.animate-cloud-drift {
+  animation: cloud-drift 45s ease-in-out infinite;
+}
+
+.animate-cloud-drift-slow {
+  animation: cloud-drift-slow 60s ease-in-out infinite;
+}
+
+/* Weather ambient effect animations */
+@keyframes rain-fall {
+  0% {
+    transform: translateY(0) translateX(0) scaleY(1);
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(82vh) translateX(-10px) scaleY(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  5% {
+    opacity: 0.8;
+  }
+  25% {
+    transform: translateY(20vh) translateX(15px) rotate(90deg);
+  }
+  50% {
+    transform: translateY(45vh) translateX(-10px) rotate(180deg);
+  }
+  75% {
+    transform: translateY(75vh) translateX(15px) rotate(270deg);
+  }
+  100% {
+    transform: translateY(110vh) translateX(0) rotate(360deg);
+  }
+}
+
+@keyframes fog-drift {
+  0%, 100% {
+    transform: translateX(-10%);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateX(10%);
+    opacity: 0.8;
+  }
+}
+
+@keyframes fog-drift-slow {
+  0%, 100% {
+    transform: translateX(5%);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateX(-5%);
+    opacity: 0.7;
+  }
+}
+
+.rain-drop {
+  position: absolute;
+  width: 1.5px;
+  height: 25px;
+  background: linear-gradient(to bottom, transparent 0%, rgba(174,194,224,0.3) 20%, rgba(174,194,224,0.6) 80%, rgba(174,194,224,0.4) 100%);
+  animation: rain-fall ease-in infinite;
+  border-radius: 0 0 1px 1px;
+  filter: blur(0.3px);
+}
+
+.snow-flake {
+  position: absolute;
+  background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.3) 100%);
+  border-radius: 50%;
+  animation: snow-fall ease-in-out infinite;
+  box-shadow: 0 0 4px rgba(255,255,255,0.5);
+}
+
+.animate-fog-drift {
+  animation: fog-drift 20s ease-in-out infinite;
+}
+
+.animate-fog-drift-slow {
+  animation: fog-drift-slow 30s ease-in-out infinite;
+}
+
+/* Elevated Paper Card Styling - Morning */
+[data-slot="card"] {
+  --card-bg: #FFFFFF;
+  --card-text: #1a1a1a;
+  --card-title: #0f0f0f;
+  --card-border: rgba(0, 0, 0, 0.06);
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08),
+                 0 10px 20px -2px rgba(0, 0, 0, 0.1),
+                 0 20px 40px -4px rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 8px 12px -2px rgba(0, 0, 0, 0.1),
+                       0 16px 32px -4px rgba(0, 0, 0, 0.12),
+                       0 28px 50px -6px rgba(0, 0, 0, 0.1);
+  --card-inner-bg: #F8F8F8;
+  --card-inner-hover: #F0F0F0;
+  --card-inner-border: #E5E5E5;
+  --card-tabs-bg: #F3F3F3;
+  --card-tabs-border: #E0E0E0;
+  --card-muted: #6B7280;
+}
+
+/* Elevated Paper Card Styling - Evening */
+.time-evening [data-slot="card"] {
+  --card-bg: #1C1C24;
+  --card-text: #E8E8EC;
+  --card-title: #FFFFFF;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3),
+                 0 10px 20px -2px rgba(0, 0, 0, 0.4),
+                 0 20px 40px -4px rgba(0, 0, 0, 0.3);
+  --card-shadow-hover: 0 8px 12px -2px rgba(0, 0, 0, 0.4),
+                       0 16px 32px -4px rgba(0, 0, 0, 0.5),
+                       0 28px 50px -6px rgba(0, 0, 0, 0.4);
+  --card-inner-bg: #252530;
+  --card-inner-hover: #2D2D3A;
+  --card-inner-border: rgba(255, 255, 255, 0.1);
+  --card-tabs-bg: #222230;
+  --card-tabs-border: rgba(255, 255, 255, 0.08);
+  --card-muted: #9CA3AF;
+}
+
+/* Weather-based card adjustments - Morning */
+.weather-cloudy [data-slot="card"],
+.weather-rainy [data-slot="card"] {
+  --card-bg: #F5F6F8;
+  --card-text: #2A2D32;
+  --card-title: #1A1D22;
+  --card-border: rgba(100, 110, 130, 0.15);
+  --card-inner-bg: #EAEDF0;
+  --card-inner-hover: #E0E4E8;
+  --card-inner-border: rgba(100, 110, 130, 0.12);
+  --card-tabs-bg: #E5E8EC;
+  --card-tabs-border: rgba(100, 110, 130, 0.1);
+}
+
+.weather-stormy [data-slot="card"] {
+  --card-bg: #E8EAEE;
+  --card-text: #252830;
+  --card-title: #151820;
+  --card-border: rgba(80, 90, 110, 0.2);
+  --card-inner-bg: #DDE0E5;
+  --card-inner-hover: #D2D6DC;
+  --card-inner-border: rgba(80, 90, 110, 0.15);
+  --card-tabs-bg: #D8DCE2;
+  --card-tabs-border: rgba(80, 90, 110, 0.12);
+}
+
+.weather-snowy [data-slot="card"] {
+  --card-bg: #FAFAFC;
+  --card-text: #3A3E45;
+  --card-title: #2A2E35;
+  --card-border: rgba(180, 190, 210, 0.3);
+  --card-inner-bg: #F2F4F8;
+  --card-inner-hover: #E8ECF2;
+  --card-inner-border: rgba(180, 190, 210, 0.25);
+  --card-tabs-bg: #EEF0F5;
+  --card-tabs-border: rgba(180, 190, 210, 0.2);
+}
+
+.weather-foggy [data-slot="card"] {
+  --card-bg: #F0F2F5;
+  --card-text: #3A3E45;
+  --card-title: #2A2E35;
+  --card-border: rgba(140, 150, 165, 0.2);
+  --card-inner-bg: #E5E8EC;
+  --card-inner-hover: #DADEE5;
+  --card-inner-border: rgba(140, 150, 165, 0.15);
+  --card-tabs-bg: #E0E4E9;
+  --card-tabs-border: rgba(140, 150, 165, 0.12);
+}
+
+/* Weather + Evening combined adjustments */
+.time-evening.weather-cloudy [data-slot="card"],
+.time-evening.weather-rainy [data-slot="card"] {
+  --card-bg: #18181F;
+  --card-text: #D0D2D8;
+  --card-title: #E8EAEF;
+  --card-border: rgba(100, 110, 130, 0.15);
+  --card-inner-bg: #1F1F28;
+  --card-inner-hover: #262630;
+  --card-inner-border: rgba(100, 110, 130, 0.12);
+  --card-tabs-bg: #1C1C25;
+  --card-tabs-border: rgba(100, 110, 130, 0.1);
+}
+
+.time-evening.weather-stormy [data-slot="card"] {
+  --card-bg: #121218;
+  --card-text: #B8BBC2;
+  --card-title: #D0D2D8;
+  --card-border: rgba(60, 70, 90, 0.2);
+  --card-inner-bg: #181820;
+  --card-inner-hover: #1E1E28;
+  --card-inner-border: rgba(60, 70, 90, 0.15);
+  --card-tabs-bg: #15151D;
+  --card-tabs-border: rgba(60, 70, 90, 0.12);
+}
+
+.time-evening.weather-snowy [data-slot="card"] {
+  --card-bg: #1E1E28;
+  --card-text: #D8DAE0;
+  --card-title: #ECEEF2;
+  --card-border: rgba(140, 150, 180, 0.15);
+  --card-inner-bg: #252530;
+  --card-inner-hover: #2C2C38;
+  --card-inner-border: rgba(140, 150, 180, 0.12);
+  --card-tabs-bg: #222230;
+  --card-tabs-border: rgba(140, 150, 180, 0.1);
+}
+
+.time-evening.weather-foggy [data-slot="card"] {
+  --card-bg: #1A1A22;
+  --card-text: #C5C8D0;
+  --card-title: #E0E2E8;
+  --card-border: rgba(100, 110, 130, 0.15);
+  --card-inner-bg: #202028;
+  --card-inner-hover: #282830;
+  --card-inner-border: rgba(100, 110, 130, 0.12);
+  --card-tabs-bg: #1D1D25;
+  --card-tabs-border: rgba(100, 110, 130, 0.1);
 }
